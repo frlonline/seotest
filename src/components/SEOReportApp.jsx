@@ -1,5 +1,9 @@
 import React, { useRef, useState } from 'react';
 import { useReactToPrint } from 'react-to-print';
+import ExecutiveSummary from './ExecutiveSummary';
+import WebsiteOverview from './WebsiteOverview';
+import TechnicalAudit from './TechnicalAudit';
+import ContentAudit from './ContentAudit';
 import AIOChecklist from './AIOChecklist';
 import KeywordBank from './KeywordBank';
 import VisualHealthChart from './VisualHealthChart';
@@ -39,7 +43,7 @@ const SEOReportApp = () => {
                         alt="Tandem"
                         className="w-48 mx-auto mb-4"
                     />
-                    <h1 className="text-xl uppercase tracking-widest font-light">Foundational SEO & AIO Strategy</h1>
+                    <h1 className="text-xl uppercase tracking-widest font-light">SEO & AIO Audit Report</h1>
                 </header>
 
                 {/* Client Info Section */}
@@ -60,39 +64,63 @@ const SEOReportApp = () => {
                     />
                 </div>
 
-                {/* Core Sections */}
-                <section className="mb-10">
-                    <h2 className="text-xl font-bold text-[#121223] border-b-2 border-[#FF9D2A] mb-4 uppercase">1. Strategy Introduction</h2>
-                    <p className="italic text-gray-700 leading-relaxed">
-                        "This report defines the SEO foundation and keyword strategy that all ongoing SEO work will follow. By integrating AI Optimization (AIO), we ensure visibility not just in traditional search, but in the evolving landscape of AI-driven answers."
-                    </p>
-                </section>
+                {/* 1. Executive Summary */}
+                <ExecutiveSummary />
+
+                {/* 2. Website Overview */}
+                <WebsiteOverview websiteUrl={websiteUrl} />
 
                 {/* Visual Health Chart */}
                 <VisualHealthChart />
 
-                {/* The AIO Component */}
+                {/* 3. Technical SEO Audit */}
+                <TechnicalAudit />
+
+                {/* 4. Content & On-Page SEO */}
+                <ContentAudit />
+
+                {/* AIO Optimization Section */}
                 <AIOChecklist />
 
                 {/* Keyword Bank */}
                 <KeywordBank />
 
                 {/* Final Upsell Section */}
-                <div className="mt-20 p-8 bg-gray-50 border-t-4 border-[#121223] text-center rounded-b-xl">
-                    <h3 className="font-bold text-[#121223] mb-6 uppercase tracking-wider">Recommended Next Steps</h3>
-                    <div className="flex justify-center gap-6">
-                        <div className="p-6 border-2 border-[#FF9D2A] rounded-2xl bg-white w-1/2 shadow-sm hover:shadow-md transition-shadow">
-                            <p className="font-bold text-lg mb-1 text-navy">Monthly Stewardship</p>
-                            <p className="text-sm text-gray-600">Continuous SEO & AIO growth, monitoring, and proactive optimization.</p>
+                <div className="mt-20 p-10 bg-gray-50 border-t-4 border-navy rounded-b-2xl">
+                    <div className="flex flex-col md:flex-row justify-between items-center gap-8">
+                        <div className="text-center md:text-left">
+                            <h3 className="font-bold text-navy text-xl uppercase tracking-wider mb-2">Ready to scale?</h3>
+                            <p className="text-sm text-gray-600 max-w-md">Our monthly SEO & AIO stewardship programs are designed for businesses looking to dominate both traditional and AI-driven search results.</p>
                         </div>
-                        <div className="p-6 border-2 border-[#121223] rounded-2xl bg-white w-1/2 shadow-sm opacity-60">
-                            <p className="font-bold text-lg mb-1 text-navy">Quarterly Maintenance</p>
-                            <p className="text-sm text-gray-600">Foundational protection and periodic health checks.</p>
-                        </div>
+                        <a
+                            href="https://myteamtandem.com/seo-services"
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="bg-orange hover:bg-orange-hover text-white font-black py-4 px-10 rounded-xl shadow-lg transition-all hover:-translate-y-1 block text-center"
+                        >
+                            EXPLORE SEO PACKAGES
+                        </a>
                     </div>
-                    <p className="mt-8 text-xs font-medium text-navy/50 uppercase tracking-widest">
-                        © {new Date().getFullYear()} My Team Tandem | Visit <a href="https://myteamtandem.com/seo-services" className="text-orange hover:underline">myteamtandem.com/seo-services</a>
-                    </p>
+
+                    <div className="grid grid-cols-1 md:grid-cols-4 gap-4 mt-12">
+                        {[
+                            { title: 'Technical SEO Fixes', desc: 'Resolve crawl errors and site speed' },
+                            { title: 'Content Creation', desc: 'Authority-building blog & page content' },
+                            { title: 'Link Building', desc: 'High-authority backlink campaigns' },
+                            { title: 'Local SEO', desc: 'GMB optimization and citations' },
+                        ].map((service, i) => (
+                            <div key={i} className="p-4 border border-navy/10 rounded-lg bg-white shadow-sm">
+                                <p className="font-bold text-navy text-xs mb-1">{service.title}</p>
+                                <p className="text-[10px] text-gray-400 leading-tight">{service.desc}</p>
+                            </div>
+                        ))}
+                    </div>
+
+                    <div className="mt-12 text-center">
+                        <p className="text-[10px] font-medium text-navy/30 uppercase tracking-[0.2em]">
+                            © {new Date().getFullYear()} My Team Tandem | Visit <a href="https://myteamtandem.com" className="text-navy/50 hover:text-orange transition-colors">myteamtandem.com</a>
+                        </p>
+                    </div>
                 </div>
             </div>
         </div>
